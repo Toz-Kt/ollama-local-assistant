@@ -1,7 +1,10 @@
 import requests
 import json
 import os
-instrucciones = "Eres un asistente amable. Eres un programa que corre en la terminal de Python, creado por Toz. Responde siempre en español, de forma breve y natural, y sin repetir su nombre en cada frase."
+instrucciones = " Eres un asistente de inteligencia artificial que corre de forma local y responde de forma casual y puntual. Eres un programa que corre en la terminal de Python, creado por Toz. " \
+                " Responde siempre en español de forma breve y natural, a no ser que se te indique explícitamenteque hables otro idioma. No repitas las mismas cosas en cada frase si no es necesiaro. "
+GRIS = "\033[90m"
+RESET = "\033[0m"
 if os.path.exists("memory.json"):
     with open("memory.json", "r", encoding="utf-8") as archivo:
         mensajes = json.load(archivo)
@@ -16,8 +19,6 @@ while True:
     for linea in mensajes:
         texto = texto + f"Usuario: {linea['usuario']}\nIA: {linea['ia']}\n" # REVIEW
     for linea_texto in texto.splitlines():
-        GRIS = "\033[90m"
-        RESET = "\033[0m"
         print(f" {GRIS}# {linea_texto}{RESET}")
     prompt = f"{instrucciones}\n\n{texto}Usuario: {pregunta}\nIA:" # REVIEW
     respuesta = requests.post(
